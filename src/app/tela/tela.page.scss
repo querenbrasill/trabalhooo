@@ -1,0 +1,74 @@
+ion-searchbar{
+    --border-radius :12px;
+    --border-color: black;
+    border :2 px solid ;
+    margin-bottom: 12px;
+
+}
+
+.image-row{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    margin-bottom: 34px;
+    margin-top: 78px;
+}
+
+
+
+ .rect-item p{
+  font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif; 
+  font-size: 23px;
+  font-weight: bold;
+  color: green;
+  text-align: left;
+ 
+  padding-top:0px;
+  margin-top: 0px;
+
+  
+
+}
+
+.rect-item img {
+    width: 320px;
+    height: 100px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 0px;
+}
+
+
+.footer-center{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 10px 0;
+    margin-bottom: 0px;
+    border: 1px solid black;
+    border-radius: 10px;
+    margin: 5px;
+
+    ion-icon{
+        font-size: 40px;
+
+
+
+
+
+    }  
+    
+
+}
+
+.icon-casa{
+    color:rgb(15, 105, 15);
+}
+
+.icon-heart{
+    color:red;
+}

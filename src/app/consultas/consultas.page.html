@@ -1,0 +1,43 @@
+<ion-header [translucent]="true">
+
+  
+  <ion-toolbar style="--background:green; --color:black;">
+  <p>Parques Grandiosos </p>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-searchbar
+    placeholder="Digite estado"
+    (ionInput)="filtrar($event)">
+  </ion-searchbar>
+
+
+
+
+
+
+
+
+
+
+
+
+  <ion-list>
+
+    <ion-item *ngFor="let i of parquesFiltrados">
+      <ion-label>
+        {{ i }}
+      </ion-label>
+    </ion-item>
+
+  </ion-list>
+  <div class="footer-center">
+  <ion-icon name ="home"  class="icon-casa"></ion-icon>
+
+</div>
+
+
+</ion-content>
