@@ -15,28 +15,65 @@
   </ion-searchbar>
 
 
+  <ion-button (click)="alternarFiltro()" color="dark"  fill="outline" expand="block">
+    Filtrar
+  </ion-button>
+
+  <ion-button (click)="verFavoritos()" color="dark"  fill="outline" expand="block">
+   Ver favoritos
+  </ion-button>
+
+  <ion-button (click)="mostrarTodos()" color="dark"  fill="outline" expand="block">
+    Mostrar todos
+  </ion-button>
 
 
+  <div *ngIf="mostrarFiltro" class="filtros-cobtainer">
+    <ion-list>
 
+      <ion-item button (click) = "filtrarTipo ('Lazer')">Lazer</ion-item>
 
-
-
-
+      <ion-item button (click) = "filtrarTipo ('Turismo')">Turismo</ion-item>
+      
+      <ion-item button (click) = "filtrarTipo ('Rústico')">Rústico</ion-item>
+    
+    </ion-list>
+  </div>
 
 
 
   <ion-list>
 
-    <ion-item *ngFor="let i of parquesFiltrados">
+    <ion-item *ngFor="let p of parquesFiltrados">
       <ion-label>
-        {{ i }}
+      <h2>{{p.nome}}</h2>
+      <p>{{p.estado}} -{{p.tipo}}</p>
+
+
+    <ion-button fill="clear"
+    slot="end"
+    size="small"
+     (click) ="favoritar(p);">
+
+    <ion-icon name="heart"
+    [style.color]="p.favorito ? 'red':'green'"></ion-icon>
+
+
+   </ion-button>
       </ion-label>
     </ion-item>
 
   </ion-list>
-  <div class="footer-center">
-  <ion-icon name ="home"  class="icon-casa"></ion-icon>
 
+
+  
+  <div class="footer-center">
+   <ion-button fill="clear" (click)="voltar()">
+   
+  <ion-icon 
+  name ="home" 
+  style="font-size: 40px;" class="icon-casa"></ion-icon>
+   </ion-button>
 </div>
 
 

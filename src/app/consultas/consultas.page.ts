@@ -1,14 +1,18 @@
+
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import {NavController} from '@ionic/angular';
+
 
 import {IonContent,
   IonHeader, 
   IonToolbar,
-  IonSearchbar,
+  IonSearchbar, IonRouterLink,
   IonIcon,
-IonLabel,
+IonLabel, IonButton,
   IonList, IonItem} from '@ionic/angular/standalone';
+
 
 import { addIcons } from 'ionicons';
 import { home, heart } from 'ionicons/icons';
@@ -24,140 +28,106 @@ import { home, heart } from 'ionicons/icons';
     IonContent,
     IonHeader,
     IonToolbar,
-    IonSearchbar,
+    IonSearchbar, IonButton,IonRouterLink,
     IonIcon,
     IonLabel,
     IonList, IonHeader,
-    IonItem
+    IonItem, 
   ]
 })
 export class ConsultasPage implements OnInit {
+ mostrarFiltro= false;
 
-  parques: string[] = [
-    'Parque da Maternidade - Centro / Bosque - AC',
-    'Horto Florestal de Rio Branco - Distrito Industrial - AC',
-    'Parque Capitão Ciríaco - Bosque - AC',
 
-    'Parque Municipal de Maceió - Bebedouro - AL',
-    'Parque Lagoa do Mundaú - Vergel do Lago - AL',
-    'Parque Shopping Maceió (área externa) - Cruz das Almas - AL',
+ parques = [
 
-    'Parque do Forte - Centro - AP',
-    'Parque Zoobotânico da UEAP - Universidade - AP',
-    'Parque Ambiental do Rio Amazonas - Orla / Centro - AP',
+{ nome: 'Parque São Bartolomeu', estado: 'BA', tipo: 'Rústico', favorito: false },
 
-    'Parque Jefferson Péres - Centro - AM',
-    'Parque do Mindu - Parque 10 de Novembro - AM',
-    'Parque Senador Jefferson Péres - Centro - AM',
 
-    'Parque da Cidade Joventino Silva - Itaigara / Pituba - BA',
-    'Parque Metropolitano de Pituaçu - Pituaçu - BA',
-    'Parque São Bartolomeu - Pirajá - BA',
+{ nome: 'Parque da Cidade Sarah Kubitschek', estado: 'DF', tipo: 'Lazer', favorito: false },
 
-    'Parque do Cocó - Cocó / Aldeota - CE',
-    'Parque Rachel de Queiroz - Presidente Kennedy - CE',
-    'Parque Adahil Barreto - Dionísio Torres - CE',
+ { nome: 'Parque Flamboyant', estado: 'GO', tipo: 'Lazer', favorito: false },
 
-    'Parque da Cidade Sarah Kubitschek - Asa Sul - DF',
-    'Parque Nacional de Brasília - Área de preservação - DF',
-    'Parque Olhos D\'Água - Asa Norte - DF',
+{ nome: 'Parque Municipal Américo Renné Giannetti', estado: 'MG', tipo: 'Lazer', favorito: false },
 
-    'Parque Moscoso - Centro - ES',
-    'Parque Pedra da Cebola - Mata da Praia - ES',
-    'Parque Botânico Vale - Jardim Camburi - ES',
+ { nome: 'Mangal das Garças', estado: 'PA', tipo: 'Turismo', favorito: false },
 
-    'Parque Flamboyant - Jardim Goiás - GO',
-    'Parque Vaca Brava - Setor Bueno - GO',
-    'Parque Areião - Setor Pedro Ludovico - GO',
+{ nome: 'Parque Parahyba', estado: 'PB', tipo: 'Lazer', favorito:false },
 
-    'Parque Ambiental da Lagoa da Jansen - Renascença - MA',
-    'Parque Botânico da Vale - Anjo da Guarda - MA',
-    'Parque da Cidade de São Luís - Tirirical / Cidade Operária - MA',
+{ nome: 'Parque Tanguá', estado: 'PR', tipo: 'Rústico', favorito: false},
 
-    'Parque Mãe Bonifácia - Duque de Caxias - MT',
-    'Parque das Águas - Centro Político Administrativo - MT',
-    'Parque Tia Nair - Jardim Itália - MT',
+  { nome: 'Parque da Jaqueira', estado: 'PE', tipo: 'Lazer', favorito: false},
 
-    'Parque das Nações Indígenas - Parque dos Poderes - MS',
-    'Parque Estadual do Prosa - Parque dos Poderes - MS',
-    'Parque Ayrton Senna - Aero Rancho - MS',
 
-    'Parque Municipal Américo Renné Giannetti - Centro - MG',
-    'Parque das Mangabeiras - Mangabeiras - MG',
-    'Parque Ecológico da Pampulha - Pampulha - MG',
 
-    'Mangal das Garças - Cidade Velha - PA',
-    'Parque do Utinga - Souza / Curió-Utinga - PA',
-    'Bosque Rodrigues Alves - Marco - PA',
+  { nome: 'Parque Nacional da Tijuca', estado: 'RJ', tipo: 'Rústico',favorito: false },
 
-    'Parque Zoobotânico Arruda Câmara (Bica) - Roger - PB',
-    'Parque da Lagoa Solon de Lucena - Centro - PB',
-    'Parque Parahyba - Bessa / Jardim Oceania - PB',
 
-    'Parque Barigui - Bigorrilho / Santo Inácio - PR',
-    'Parque Tanguá - Pilarzinho - PR',
-    'Parque Tingui - São João / Pilarzinho - PR',
+  { nome: 'Parque Farroupilha (Redenção)', estado: 'RS', tipo: 'Lazer', favorito: false},
+{ nome: 'Parque de Coqueiros', estado: 'SC', tipo: 'Lazer', favorito: false },
 
-    'Parque da Jaqueira - Jaqueira - PE',
-    'Parque Santana - Santana - PE',
-    'Parque Urbano da Macaxeira - Macaxeira - PE',
 
-    'Parque Ambiental Encontro dos Rios - Poty Velho - PI',
-    'Parque Potycabana - Zona Leste - PI',
-    'Parque Lagoas do Norte - Zona Norte - PI',
+  { nome: 'Parque Ibirapuera', estado: 'SP', tipo: 'Turismo', favorito: false },
+  { nome: 'Parque Villa-Lobos', estado: 'SP', tipo: 'Lazer', favorito: false },
+  {nome: 'Parque Horto Floretal', estado: 'SP', tipo:'Lazer', favorito: false},
 
-    'Parque Nacional da Tijuca - Floresta da Tijuca - RJ',
-    'Parque do Flamengo - Flamengo / Glória - RJ',
-    'Parque Madureira - Madureira - RJ',
 
-    'Parque das Dunas - Tirol - RN',
-    'Parque da Cidade Dom Nivaldo Monte - Candelária - RN',
-    'Parque Linear do Potengi - Zona Norte - RN',
 
-    'Parque Farroupilha (Redenção) - Cidade Baixa - RS',
-    'Parque Moinhos de Vento (Parcão) - Moinhos de Vento - RS',
-    'Parque Marinha do Brasil - Praia de Belas - RS',
+];
+  parquesFiltrados=[...this.parques];
 
-    'Parque Circuito - Centro - RO',
-    'Parque da Cidade de Porto Velho - Centro - RO',
-    'Parque Natural de Porto Velho - Área de preservação - RO',
-
-    'Parque Anauá - Mecejana - RR',
-    'Parque do Rio Branco - Centro - RR',
-    'Orla Taumanan - Centro - RR',
-
-    'Parque de Coqueiros - Coqueiros - SC',
-    'Parque das Nações Cincinato Naspolini - Estreito - SC',
-    'Parque Ambiental dos Sabiás - Norte da ilha - SC',
-
-    'Parque Ibirapuera - Vila Mariana / Moema - SP',
-    'Parque Villa-Lobos - Alto de Pinheiros - SP',
-    'Parque da Independência - Ipiranga - SP',
-
-    'Parque da Sementeira - Jardins - SE',
-    'Parque dos Cajueiros - Farolândia - SE',
-    'Parque Governador Augusto Franco - Zona Sul - SE',
-
-    'Parque Cesamar - Plano Diretor Sul - TO',
-    'Parque dos Povos Indígenas - Plano Diretor Norte - TO',
-    'Parque Sussuapara - Área urbana central - TO'
-  ];
-
-  parquesFiltrados: string[] = [...this.parques];
-
-  constructor() {
+  constructor(private navCtrl:NavController) {
     addIcons({ home, heart });
+  
+  } 
+
+
+ 
+  ngOnInit(){
+    const favoritosSalvos = JSON.parse(localStorage.getItem('parquesFavoritos') ||  '[]');
+    this.parques.forEach(parque =>{
+      parque.favorito=favoritosSalvos.includes(parque.nome);
+    });
+   this.parquesFiltrados= [...this.parques];
   }
 
-  ngOnInit() {}
+
+alternarFiltro(){
+  this.mostrarFiltro=!this.mostrarFiltro;
+ }
+
+
+   favoritar(parque: any){
+     parque.favorito=!parque.favorito;
+     const favoritos =this.parques.filter(p=> p.favorito).map (p=> p.nome);
+     localStorage.setItem('parquesFavoritos', JSON.stringify(favoritos));
+   }
+
+
+  verFavoritos(){
+    this.parquesFiltrados = this.parques.filter(p => p.favorito);
+
+  }
+ mostrarTodos () {
+  this.parquesFiltrados=[...this.parques];
+ }
+
+
 
   filtrar(event: any) {
     const texto = event.target.value?.toLowerCase() || '';
 
     this.parquesFiltrados = this.parques.filter(p =>
-      p.toLowerCase().includes(texto)
+      p.estado.toLowerCase().includes(texto)
     );
   }
+  filtrarTipo(tipo:string){
+    
+    this.parquesFiltrados=this.parques.filter(p=> p.tipo===tipo);
+  }
+ 
 
+voltar(){
+  this.navCtrl.navigateRoot('/tela');
 }
-
+}

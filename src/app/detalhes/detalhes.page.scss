@@ -1,0 +1,45 @@
+footerr-center{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 10px 0;
+    margin-bottom: 0px;
+    border: 1px solid black;
+    border-radius: 10px;
+    margin: 5px;
+
+
+}
+
+.icon-casa{
+    color:rgb(15, 105, 15);
+}
+
+ion-searchbar{
+    --border-radius :12px;
+    --border-color: black;
+    border :2 px solid ;
+    margin-bottom: 8px;
+
+}
+
+.image-quadrado{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif; 
+  font-size: 23px;
+  font-weight: bold;
+  color: green;
+    margin-bottom: 1px;
+    margin-top: 78px;
+}
+
+.título{
+    background-color: aquamarine;
+}

@@ -1,0 +1,69 @@
+<ion-header [translucent]="true">
+  <ion-toolbar style="--background:green; --color:black";>
+    <ion-title>
+      
+      Detalhes dos parques
+    </ion-title>
+  </ion-toolbar>
+
+</ion-header>
+
+
+<ion-content class="ion-padding">
+ <ion-searchbar
+    placeholder="Digite estado">
+ </ion-searchbar>
+
+<ion-grid>
+<ion-row>
+<ion-col size="6">
+<div class="image-quadrado">
+<img src="assets/img/imagem flor.jpeg"  alt="imagem1">
+Flora
+</div>
+
+</ion-col>
+<ion-col size="6">
+<div class="image-quadrado">
+  <img src="assets/img/imagem lago.jpeg" alt="imagem2">
+  Flora
+</div>
+
+
+</ion-col>
+</ion-row>
+
+
+<ion-row>
+<ion-col size="6">
+<div class="image-quadrado">
+<img src="assets/img/imagem floresta.jpeg"  alt="imagem3">
+História
+</div>
+
+</ion-col>
+<ion-col size="6">
+<div class="image-quadrado">
+  <img src="assets/img/imagem trilhas.jpeg" alt="imagem4">
+  Trilhas
+</div>
+
+
+</ion-col>
+</ion-row>
+</ion-grid>
+
+
+
+
+
+
+   <div class="footerr-center">
+   <ion-button  fill="clear" [routerLink]="['/tela']">
+  <ion-icon 
+  name ="home" 
+  style="font-size: 40px;" class="icon-casa"></ion-icon>
+  </ion-button>
+   </div>
+
+</ion-content>

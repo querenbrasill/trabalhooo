@@ -7,7 +7,7 @@ export const routes: Routes = [
   },
   {
     path: '',
-    redirectTo: 'tela',
+    redirectTo: 'home',
     pathMatch: 'full',
   },
   {
@@ -17,5 +17,13 @@ export const routes: Routes = [
   {
     path: 'consultas',
     loadComponent: () => import('./consultas/consultas.page').then( m => m.ConsultasPage)
+  },
+  {
+    path: 'detalhes',
+    loadComponent: () => import('./detalhes/detalhes.page').then( m => m.DetalhesPage)
+  },
+  {
+    path: 'servicos',
+    loadComponent: () => import('./servicos/servicos.page').then( m => m.ServicosPage)
   },
 ];

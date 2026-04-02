@@ -1,0 +1,85 @@
+<ion-header [translucent]="true">
+  <ion-toolbar style="--background:green; --color:black";>
+    <ion-title>Serviços dos parques</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-searchbar
+   value="SP"
+   placeholder="Digite o parque">
+  </ion-searchbar>
+  
+ <ion-card class="card-card">
+  <ion-card-header>
+    <ion-card-title>Restaurantes Ibirapuera   
+
+
+    </ion-card-title>
+    </ion-card-header>
+    <ion-item lines="none">
+    <ion-icon name="cafe" slot="start" style="color:brown";></ion-icon>
+    </ion-item>
+  <ion-card-content> <p>Bottega Bernacca Ibirapuera</p>
+    <p>Vista Restaurante Ibirapuera</p>
+    <p>Sabiá do Parque</p></ion-card-content>
+
+ </ion-card>
+
+
+ <ion-card class="card-card">
+  <ion-card-header>
+  
+    <ion-card-title>Estacionamentos
+
+
+    </ion-card-title>
+     </ion-card-header>
+     <ion-item lines="none">
+      <ion-icon name="car" slot="start" style="color:black"></ion-icon>
+   </ion-item>
+  
+  <ion-card-content><p>Dois estacionamentos principais</p></ion-card-content>
+
+ </ion-card>
+
+
+
+
+
+
+
+ <ion-card class="card-card">
+  <ion-card-header>
+  
+    <ion-card-title>Bebedouros
+
+
+    </ion-card-title>
+     </ion-card-header>
+     <ion-item lines="none">
+      <ion-icon name="water" slot="start" style="color:rgb(29, 231, 214)"></ion-icon>
+   </ion-item>
+  
+  <ion-card-content><p>Dois estacionamentos principais</p></ion-card-content>
+
+ </ion-card>
+
+
+
+
+
+
+
+<div class="footerr-center">
+   <ion-button  fill="clear" [routerLink]="['/tela']">
+  <ion-icon 
+  name ="home" 
+  class="icon-casa"></ion-icon>
+  </ion-button>
+   </div>
+
+
+
+
+</ion-content>

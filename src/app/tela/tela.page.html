@@ -6,20 +6,40 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content >
+
 
 <ion-content class="ion-padding">
-<ion-searchbar
-placeholder="Digite algum estado"
-style="margin-top: 20px;"
-show-clear-button="focus"
-animated="true">
-</ion-searchbar>
+
+  
+  <ion-button id="click-trigger"  style="--background:white; --color:black;">
+
+    Veja os 3 parques principais
+  </ion-button>
+
+    <ion-popover trigger="click-trigger" triggerAction="click">
+
+   <ng-template>
+
+    <ion-content class="ion-padding"><p>Parque Ibirapuera</p>
+                                    <p>Parque Horto Forestal</p>
+                               <p>Parque Villa-Lobos</p>
+    </ion-content>
+   </ng-template>
+
+    </ion-popover>
+  
+
+  
+    
+    
+
+
+
 
 <div class="image-row">
   
 <div class="rect-item">
-  <img src="assets/img/natureza1.jpg" alt="natureza">
+  <img src="assets/img/natureza1.jpeg" alt="natureza">
    
 <ion-button [routerLink]="['/consultas']"expand="block" style="--background:white; --border-style:none;
 --box-shadow:none; font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
@@ -32,24 +52,44 @@ font-weight: 800; font-size:20px; text-transform:none;
 
 
 <div class="rect-item">
-  <img src="assets/img/natureza2.jpg" alt="natureza2">
-  <p>Serviços dos parques </p>
+  <img src="assets/img/natureza2.jpeg" alt="natureza2">
+
+  <ion-button [routerLink]="['/servicos']"expand="block" style="--background:white; --border-style:none;
+--box-shadow:none; font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+font-weight: 800; font-size:20px; text-transform:none;
+ --color:#06870a;font-weight: bold;">
+  Serviços dos parques 
+ </ion-button>
   
 
 </div>
 
 
 <div class="rect-item">
-  <img src="assets/img/natureza3.jpg" alt="natureza3">
-  <p>Detalhes dos parques </p>
+  <img src="assets/img/natureza3.jpeg" alt="natureza3">
 
+<ion-button [routerLink]="['/detalhes']"expand="block" style="--background:white; --border-style:none;
+--box-shadow:none; font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+font-weight: 800; font-size:20px; text-transform:none;
+ --color:#06870a;font-weight: bold;">
+  Detalhes dos parques 
+ </ion-button>
 </div>
 
 </div>
 
 <div class="footer-center">
-  <ion-icon name ="home"  class="icon-casa"></ion-icon>
-    <ion-icon name ="heart" class="icon-heart"></ion-icon>
+  <ion-button  fill="clear"
+    size="small" (click)= "irparaConsultas()">
+    <ion-icon name= "heart" class="icon-heart"></ion-icon>
+  </ion-button>
+
+  <ion-button fill ="clear" slot="end"
+  size="small"> <ion-icon name ="home"  class="icon-casa"></ion-icon>
+  </ion-button>
+
+
+
 </div>
 
 
